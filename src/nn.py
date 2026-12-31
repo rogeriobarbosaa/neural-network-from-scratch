@@ -76,3 +76,14 @@ class Layer:
             new_weights_matrix = np.append(new_weights_matrix, new_weights_this_neuron)
 
         self.weights_matrix = new_weights_matrix  # atualiza a matriz de pesos
+
+        # atualização de biases
+        # 1. calcula dz/db:  [1, 1, ..., 1]
+        # 2. multiplica dz/db pelo input: grad_bias_vector = grad_acc_previously_vector
+
+        # 3. atualização todos os biases
+        new_bias_vector = np.array([])
+        for b_n, grad_b_n in zip(self.bias_vector, grad_acc_previously_vector):
+            new_bias_vector = np.append(new_biases_vector, b_n - lr*grad_b_n)
+
+        self.bias_vector = new_bias_vector
