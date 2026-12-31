@@ -45,3 +45,20 @@ class Layer:
                                    ... 
                                    nn: [a0, a1, ..., a_x]]
             '''
+
+        # 2. multiplica dz/dw pelo input (em cada gradiente da matriz)
+        ''' 
+        aqui o grad_acc_previously_vector entra em jogo
+        grad_acc_previously_vector = [dL/da0(L) * dL/dz0, dL/da1(L) * dL/dz1, ... dL/da_k(L) * dL/dz_k]
+        '''
+
+        grad_acc_weights_matrix = np.array([])
+
+        for grad_this_n in grad_weights_matrix:                                  # linhas da grad_weights_matrix
+            grad_acc_weights_this_neuron = np.array([])
+
+            for a_x, grad_prev in zip(grad_this_n, grad_acc_previously_vector):  # colunas de grad_weights_matrix e grad_acc_previously_vector
+                grad_acc_weights_this_neuron = np.append(grad_acc_weights_this_neuron, a_x * grad_prev)
+
+            grad_acc_weights_matrix = np.append(grad_acc_weights_matrix, grad_acc_weights_this_neuron)
+            # resultado: matriz com os gradientes acumulados de cada peso
