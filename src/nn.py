@@ -33,55 +33,45 @@ class Layer:
 
     def _update_weights(self, grad_acc_previously_vector, lr):
         # atualização dos pesos
-        grad_weights_matrix = np.array([])
+        new_weights_matrix = []
         
-        # 1. Derivada (dz/dw = a)
-        for n in self.weights_matrix:                 # n: percorre linhas da matriz (n = [w_n0, w_n1, ..., w_nx])
-            grad_weights_this_neuron = np.array([])   # linha atual (neurônio atual)
+        for n, grad_n in zip(self.weights_matrix, grad_acc_prevously_vector):
+            # n: percorre linhas da matriz (n = [w_n0, w_n1, ..., w_nx])
+            # grad_n: percorre linhas do vetor gradiente recebido (grad_n: [dL/da * da/dz])
 
-            for a_x in self.input_vector:  # x: percorre colunas das linhas (x = w_nx) | a_x: percorre input_vector
-                grad_weights_this_neuron = np.append(grad_weights_this_neuron, a_x)
+            new_weights_this_neuron = []   # linha atual (neurônio atual)
 
-            grad_weights_matrix = np.append(grad_weights_matrix, grad_weights_this_neuron)
+            for w_nx, a_x in (self.weights_matrix, self.input_vector):
+                # w_nx: percorre colunas das linhas (colunas dos neurônios)
+                # a_x: percorre input_vector
+
+                # 1. Derivada (dz/dw = a)
+                # 2. multiplica dz/dw pelo input (em cada gradiente da matriz): a_x * grad_n
+                # 3. atualiza os pesos (w_i+1 = w_i - lr*(dL/dw))
+                new_weights_this_neuron.append(w_nx - lr*(a_x * grad_n))
+
+            new_weights_matrix.append(new_weights_this_neuron)
             '''
-            resultado: matriz com os gradientes de cada peso
-            grad_weights_matrix = [n0: [a0, a1, ..., a_x],
-                                   n1: [a0, a1, ..., a_x],
-                                   ... 
-                                   nn: [a0, a1, ..., a_x]]
+            grad_acc_previously_vector = [dL/da0(L) * dL/dz0, dL/da1(L) * dL/dz1, ... dL/da_k(L) * dL/dz_k]
+
+            resultado (passo 1): matriz com os gradientes de cada peso
+            new_weights_matrix = [n0: [a0, a1, ..., a_x],
+                                  n1: [a0, a1, ..., a_x],
+                                  ... 
+                                  nn: [a0, a1, ..., a_x]]
+
+            resultado (passo 2): matriz com os gradientes de cada peso (acumulados com o vetor gradiente recebido)
+            new_weights_matrix = [n0: [a0 * grad_0, a1 * grad_0, ..., a_x * grad_0],
+                                  n1: [a0 * grad_1, a1 * grad_1, ..., a_x * grad_1],
+                                  ... 
+                                  nn: [a0 * grad_n, a1 * grad_n, ..., a_x * grad_n]]
+            
+            resultado (passo 3): matriz com os pesos atualizados
+            new_weights_matrix = [n0: [w00 - lr*(a0 * grad_0), w01 - lr*(a1 * grad_0), ..., w0x - lr*(a_x * grad_0)],
+                                  n1: [w10 - lr*(a0 * grad_1), w11 - lr*(a1 * grad_1), ..., w1x - lr*(a_x * grad_1)],
+                                  ... 
+                                  nn: [wn0 - lr*(a0 * grad_n), wn1 - lr*(a1 * grad_n), ..., w_nx - lr*(a_x * grad_n)]]  
             '''
-
-        # 2. multiplica dz/dw pelo input (em cada gradiente da matriz)
-        ''' 
-        aqui o grad_acc_previously_vector entra em jogo
-        grad_acc_previously_vector = [dL/da0(L) * dL/dz0, dL/da1(L) * dL/dz1, ... dL/da_k(L) * dL/dz_k]
-        '''
-
-        grad_acc_weights_matrix = np.array([])
-
-        for grad_this_neuron in grad_weights_matrix:  # linhas da grad_weights_matrix
-            grad_acc_weights_this_neuron = np.array([])
-
-            # colunas de grad_acc_weights_this_neuron e de grad_acc_previously_vector
-            for a_x, grad_prev in zip(grad_this_neuron, grad_acc_previously_vector):
-                grad_acc_weights_this_neuron = np.append(grad_acc_weights_this_neuron, a_x * grad_prev)
-
-            grad_acc_weights_matrix = np.append(grad_acc_weights_matrix, grad_acc_weights_this_neuron)
-            # resultado: matriz com os gradientes acumulados de cada peso
-
-        # 3. atualiza os pesos (w_i+1 = w_i - lr*(dL/dw))
-        new_weights_matrix = np.array([])
-
-        for w_n, grad_this_neuron in zip(self.weights_matrix, grad_acc_weights_matrix):
-            new_weights_this_neuron = np.array([])
-
-            for w_nx, grad_acc_nx in zip(w_n, grad_this_neuron):
-                # calcula fórmula para cada peso do neurônio atual
-                new_weights_this_neuron = np.append(new_weights_this_neuron, w_nx - lr*grad_acc_nx)
-
-            new_weights_matrix = np.append(new_weights_matrix, new_weights_this_neuron)
-
-        self.weights_matrix = new_weights_matrix  # atualiza a matriz de pesos
 
     def _update_biases(self, grad_acc_previously_vector, lr):
         # atualização de biases
