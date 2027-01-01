@@ -93,3 +93,26 @@ class Layer:
             new_bias_vector = np.append(new_biases_vector, b_n - lr*grad_b_n)
 
         self.bias_vector = new_bias_vector
+
+    def _return_grad_for_previous_layer(self, grad_acc_previously_vector):
+        # 1. transpor a matriz de pesos da camada
+        '''
+        [w]ij ---T---> [w]ji
+
+        i: neurônio atual
+        j: saídas anteriores
+        '''
+        weights_matrix_transpose = np.transpose(self.weights_matrix)
+
+        # 2. produto matricial entre matriz de pesos transposta e vetor de gradientes acumulados
+        '''
+        [w]ji * [d]i1 = [d]j1
+
+        resultado: antigo vetor de gradientes ([d]i1) 
+        se transforma em novo vetor de gradientes ([d]j1)
+        com a quantidade de neurônios da camada anterior (j)
+        ''' 
+        grad_vector_for_previous_layer = np.dot(weights_matrix_transpose, grad_acc_previously_vector)
+
+        # 3. retorna novo vetor de gradientes
+        return grad_vector_for_previous_layer
