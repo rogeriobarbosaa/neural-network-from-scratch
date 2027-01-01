@@ -35,13 +35,13 @@ class Layer:
         # atualização dos pesos
         new_weights_matrix = []
         
-        for n, grad_n in zip(self.weights_matrix, grad_acc_prevously_vector):
+        for n, grad_n in zip(self.weights_matrix, grad_acc_previously_vector):
             # n: percorre linhas da matriz (n = [w_n0, w_n1, ..., w_nx])
             # grad_n: percorre linhas do vetor gradiente recebido (grad_n: [dL/da * da/dz])
 
             new_weights_this_neuron = []   # linha atual (neurônio atual)
 
-            for w_nx, a_x in (self.weights_matrix, self.input_vector):
+            for w_nx, a_x in zip(self.weights_matrix, self.input_vector):
                 # w_nx: percorre colunas das linhas (colunas dos neurônios)
                 # a_x: percorre input_vector
 
