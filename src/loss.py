@@ -1,7 +1,13 @@
 import numpy as np
 
 class MeanSquaredError:
-    def forward(a_j_vector, y_vector):
+    def __init__():
+        None
+
+    def forward(self, a_j_vector, y_vector):
+        # guarda para uso futuro
+        self.a_j_vector, self.y_vector = a_j_vector, y_vector
+
         '''
         1. itera sobre os vetores
             1.1. tira a diferença entre a_j e y_i
@@ -16,4 +22,17 @@ class MeanSquaredError:
         for a_j, y_i in zip(a_j_vector, y_vector):
             loss_vector = np.append(loss_vector, (a_j - y_i)**2)
 
-        return np.mean(loss_vector)
+        self.loss_value = np.mean(loss_vector)
+        return self.loss_value
+
+    def backpropagation(self):
+        '''
+        retorna vetor de gradientes dC/da_j
+        com a mesma quantidade de neurônios da camada anterior
+        '''
+        grad_vector = np.array([])
+
+        for a_j, y_i in zip(self.a_j_vector, self.y_vector):
+            grad_vector = np.append(grad_vector, 2*(a_j - y_i))
+
+        return grad_vector
