@@ -23,6 +23,9 @@ class MeanSquaredError:
             loss_vector = np.append(loss_vector, (a_j - y_i)**2)
 
         loss_value = np.mean(loss_vector)
+
+        print('Loss:', loss_value)
+
         return loss_value
 
     def backpropagation(self):
