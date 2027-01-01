@@ -41,7 +41,7 @@ class Layer:
 
             new_weights_this_neuron = []   # linha atual (neurônio atual)
 
-            for w_nx, a_x in zip(self.weights_matrix, self.input_vector):
+            for w_nx, a_x in zip(n, self.input_vector):
                 # w_nx: percorre colunas das linhas (colunas dos neurônios)
                 # a_x: percorre input_vector
 
