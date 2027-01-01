@@ -91,7 +91,7 @@ class Layer:
         # 3. atualização todos os biases
         new_bias_vector = np.array([])
         for b_n, grad_b_n in zip(self.bias_vector, grad_acc_previously_vector):
-            new_bias_vector = np.append(new_biases_vector, b_n - lr*grad_b_n)
+            new_bias_vector = np.append(new_bias_vector, b_n - lr*grad_b_n)
 
         self.bias_vector = new_bias_vector
 
