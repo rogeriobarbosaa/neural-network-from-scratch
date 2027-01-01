@@ -1,7 +1,7 @@
 import numpy as np
 
 class MeanSquaredError:
-    def __init__():
+    def __init__(self):
         None
 
     def forward(self, a_j_vector, y_vector):
