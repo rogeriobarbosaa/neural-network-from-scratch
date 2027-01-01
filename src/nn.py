@@ -29,6 +29,7 @@ class Layer:
     def backpropagation(self, grad_acc_previously_vector, lr):
         self._update_weights(grad_acc_previously_vector, lr)
         self._update_biases(grad_acc_previously_vector, lr)
+        return self._return_grad_for_previous_layer(grad_acc_previously_vector)
 
     def _update_weights(self, grad_acc_previously_vector, lr):
         # atualização dos pesos
