@@ -27,6 +27,10 @@ class Layer:
         return output_vector
 
     def backpropagation(self, grad_acc_previously_vector, lr):
+        self._update_weights(grad_acc_previously_vector, lr)
+        self._update_biases(grad_acc_previously_vector, lr)
+
+    def _update_weights(self, grad_acc_previously_vector, lr):
         # atualização dos pesos
         grad_weights_matrix = np.array([])
         
@@ -54,10 +58,11 @@ class Layer:
 
         grad_acc_weights_matrix = np.array([])
 
-        for grad_this_neuron in grad_weights_matrix:                                  # linhas da grad_weights_matrix
+        for grad_this_neuron in grad_weights_matrix:  # linhas da grad_weights_matrix
             grad_acc_weights_this_neuron = np.array([])
 
-            for a_x, grad_prev in zip(grad_this_neuron, grad_acc_previously_vector):  # colunas de grad_weights_matrix e grad_acc_previously_vector
+            # colunas de grad_acc_weights_this_neuron e de grad_acc_previously_vector
+            for a_x, grad_prev in zip(grad_this_neuron, grad_acc_previously_vector):
                 grad_acc_weights_this_neuron = np.append(grad_acc_weights_this_neuron, a_x * grad_prev)
 
             grad_acc_weights_matrix = np.append(grad_acc_weights_matrix, grad_acc_weights_this_neuron)
@@ -77,6 +82,7 @@ class Layer:
 
         self.weights_matrix = new_weights_matrix  # atualiza a matriz de pesos
 
+    def _update_biases(self, grad_acc_previously_vector, lr):
         # atualização de biases
         # 1. calcula dz/db:  [1, 1, ..., 1]
         # 2. multiplica dz/db pelo input: grad_bias_vector = grad_acc_previously_vector
