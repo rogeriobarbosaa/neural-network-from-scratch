@@ -26,6 +26,6 @@ class Sigmoid:
         grad_vector = np.array([])
 
         for z_j, grad_n in zip(self.z_j_vector, grad_acc_previously_vector):
-            grad_vector = np.append(grad_vector, z_j * (1 - z_j))
+            grad_vector = np.append(grad_vector, grad_n * z_j * (1 - z_j))
 
         return grad_vector
